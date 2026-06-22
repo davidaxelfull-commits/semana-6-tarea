@@ -1,0 +1,24 @@
+<section class="login-page">
+  <form class="login-panel" (ngSubmit)="iniciarSesion()" #loginForm="ngForm">
+    <p class="eyebrow">Acceso</p>
+    <h1>Iniciar sesion</h1>
+
+    @if (error) {
+      <div class="alert danger">{{ error }}</div>
+    }
+
+    <label>
+      Usuario
+      <input type="text" name="username" required [(ngModel)]="username" autocomplete="username" />
+    </label>
+
+    <label>
+      Clave
+      <input type="password" name="password" required [(ngModel)]="password" autocomplete="current-password" />
+    </label>
+
+    <button type="submit" [disabled]="loginForm.invalid || cargando">
+      {{ cargando ? 'Validando...' : 'Ingresar' }}
+    </button>
+  </form>
+</section>
